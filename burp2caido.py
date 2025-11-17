@@ -1,15 +1,5 @@
 #!/usr/bin/env python3
-"""
-burp_scope_extract.py
 
-Read a Burp project JSON config (positional arg), extract include/exclude hosts,
-convert Burp host regex-like patterns into human-friendly wildcard patterns,
-print the result to stdout and optionally write to a file with -o/--output.
-
-Usage:
-    python3 burp_scope_extract.py burp_config.json
-    python3 burp_scope_extract.py burp_config.json -o scope.txt
-"""
 import argparse
 import json
 import re
@@ -17,17 +7,7 @@ from pathlib import Path
 from typing import List
 
 def burp_host_to_wildcard(host_pattern: str) -> str:
-    """
-    Convert a Burp host pattern to a simpler wildcard-style pattern.
 
-    Rules applied (best-effort):
-    - Strip ^ and $ anchors.
-    - Interpret escaped dot (\.) as literal '.' separator.
-    - Convert '.*' sequences to '*' (match any sequence).
-    - Keep character classes intact: [abc], [a-z], [^abc].
-    - Do NOT convert literal '.' into '?' — dot is a domain-level separator.
-    - Do not try to fully parse arbitrary regex; handle common Burp host forms.
-    """
     p = host_pattern
 
     # Remove anchors only at edges
